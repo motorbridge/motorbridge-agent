@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "motorbridge-agent"
+version = "0.1.0"
+description = "MCP server for AI-powered motor and arm control via motorbridge"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["motor", "robotics", "can-bus", "mcp", "ai-agent"]
+dependencies = [
+    "mcp>=1.0.0",
+    "motorbridge>=0.2.4",
+]
+
+[project.optional-dependencies]
+arm = ["motorbridge-arm>=0.1.0"]
+dev = ["pytest>=7.0", "ruff>=0.1.0"]
+
+[project.scripts]
+motorbridge-agent = "motorbridge_agent.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/motorbridge_agent"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
